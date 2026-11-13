@@ -2,3 +2,5 @@ jupyterlab
 notebook
 ipykernel
 ipywidgets
+langchain
+langchain-openai
