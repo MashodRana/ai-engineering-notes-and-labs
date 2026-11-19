@@ -10,5 +10,6 @@ dependencies = [
     "langchain>=1.5.0",
     "langchain-google-genai>=4.5.0",
     "langchain-openai>=1.7.4",
+    "langgraph>=1.2.21",
     "notebook>=7.6.5",
 ]
