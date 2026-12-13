@@ -1,0 +1,89 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
+
+OPENROUTER_KEY=os.getenv("OPENROUTER_KEY")
+
+from langchain_openrouter import ChatOpenRouter
+from langchain.tools import tool
+from langchain.messages import HumanMessage, SystemMessage, ToolMessage, AIMessage
+
+sys_msg = SystemMessage("""
+Internal eng assistant.
+If user ask deployment status/version/region/health → must use get_service_status tool.
+Never guess status.
+Unknown service → say not registered.
+After tool result → answer short.
+""")
+
+llm = ChatOpenRouter(
+    model="qwen/qwen4-35b-a3b:floor",
+    api_key=OPENROUTER_KEY
+)
+
+
+SERVICE_STATUS = {
+    "payments": "operational",
+    "search": "degraded",
+    "notifications": "operational",
+}
+
+@tool
+def get_service_status(service_name: str) -> str:
+    """
+    this method return deterministic service status by service name
+    :param service_name:
+    :return:
+    """
+    return SERVICE_STATUS.get(service_name, "unknown")
+
+tools = [get_service_status]
+tools_by_name = {tool.name: tool for tool in tools}
+llm = llm.bind_tools(tools)
+
+
+from typing import Annotated
+from typing_extensions import TypedDict
+from langgraph.graph import StateGraph, START, END
+from langgraph.graph.message import add_messages
+from langgraph.prebuilt import ToolNode, tools_condition
+
+
+class State(TypedDict):
+    messages: Annotated[list, add_messages]
+
+def reply_node(state: State):
+
+    resp = llm.invoke(state["messages"])
+
+    return {
+        "messages": [resp]
+    }
+
+
+graph_builder = StateGraph(State)
+graph_builder.add_node("reply", reply_node)
+graph_builder.add_node("custom_tools", ToolNode(tools))
+
+
+graph_builder.add_edge(START, "reply")
+graph_builder.add_conditional_edges(
+    "reply",
+    tools_condition,
+    {"tools": "custom_tools", END: END},
+)
+graph_builder.add_edge("custom_tools", "reply")
+
+
+init_msgs = [
+    sys_msg,
+    HumanMessage("whats the status of the payments")
+]
+
+init_state = State(messages=init_msgs)
+compiled_graph = graph_builder.compile()
+
+resp = compiled_graph.invoke(init_state)
+
+print(resp["messages"][-1].content)
