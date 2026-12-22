@@ -26,6 +26,7 @@ dependencies = [
     { name = "langchain-openrouter" },
     { name = "langgraph" },
     { name = "notebook" },
+    { name = "openai-agents" },
     { name = "python-pptx" },
     { name = "wikipedia" },
 ]
@@ -45,6 +46,7 @@ requires-dist = [
     { name = "langchain-openrouter", specifier = ">=0.3.0" },
     { name = "langgraph", specifier = ">=1.2.21" },
     { name = "notebook", specifier = ">=7.6.5" },
+    { name = "openai-agents", specifier = ">=0.29.0" },
     { name = "python-pptx", specifier = ">=1.0.2" },
     { name = "wikipedia", specifier = ">=1.4.0" },
 ]
@@ -965,6 +967,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/3c/8f/f1d323f57e2eedf3900beb46f428d0fe219e93d42344a8d94fcfe6ec809b/google_genai-3.3.0.tar.gz", hash = "sha256:c0ab7bfbf13d4a24a5798ec9e4200773b2fa150eb620317db337f751a9c9576c", size = 828244, upload-time = "2026-11-12T19:57:01.02Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ae/e4/619de4d0f985cfafc7a420339796279716aba5c6cac362ab4f97b856279f/google_genai-3.3.0-py3-none-any.whl", hash = "sha256:86bd1830fec4b12e474237414fa52383aa0f49458910f6c9c938c207715559b5", size = 1365721, upload-time = "2026-11-12T19:56:59.174Z" },
+]
+
+[[package]]
+name = "griffelib"
+version = "2.5.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ca/bc/221710187cb9739b178bf3638bbe74928cde13bb95bd974d47eb162e6428/griffelib-2.5.0.tar.gz", hash = "sha256:9b920dc4da5bcd5bd14b34a8bc5e757ac43f2b03e580836aaf393210fcec6375", size = 257398, upload-time = "2026-12-21T20:25:33.752Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/32/3d23054a0c8d96fec75a3dfb5a9c3483ba227d9a3fc757b84afc2b6cc443/griffelib-2.5.0-py3-none-any.whl", hash = "sha256:585fde796d3766998962a7cf9b7f8c4764087b54d53d40a1100611456552c1c8", size = 174682, upload-time = "2026-12-21T20:25:30.286Z" },
 ]
 
 [[package]]
@@ -2427,6 +2438,30 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/13/b4/ba46d04d1835d979d89ed7c0d7d94b4ca341b1333e9423c26d97962f6f98/openai-3.50.0.tar.gz", hash = "sha256:ff094ba851ce512e0682f259e8c5bdc4802c7ef5373f68e7fd261261bb4496f2", size = 2411290, upload-time = "2026-11-12T19:26:54.812Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/12/68/a1d793a10e8a5fe9d5710544475d686e90ed20848dd224b126e6bc64c1a6/openai-3.50.0-py3-none-any.whl", hash = "sha256:7002115247cacb167154a3da4c668d074e61014a661d2c1ac02583da24e2ce19", size = 2442350, upload-time = "2026-11-12T19:26:52.57Z" },
+]
+
+[[package]]
+name = "openai-agents"
+version = "0.29.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi" },
+    { name = "griffelib" },
+    { name = "httpx2" },
+    { name = "mcp" },
+    { name = "openai" },
+    { name = "pydantic" },
+    { name = "pyjwt" },
+    { name = "python-multipart" },
+    { name = "requests" },
+    { name = "starlette" },
+    { name = "typing-extensions" },
+    { name = "urllib3" },
+    { name = "websockets" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a0/87/8d4bfdacd2c7c1f79ed55d0b72332c3ffd408472ca0177209566e029f378/openai_agents-0.29.0.tar.gz", hash = "sha256:34202404e5b3a9f337dbb9602b33a8d7839df0a07da15f7863586679570142fe", size = 7665388, upload-time = "2026-12-21T21:17:41.803Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/17/76/0a4e205f4723801c451626c29257a951c91ad1f20af8822ea1bf31485dde/openai_agents-0.29.0-py3-none-any.whl", hash = "sha256:350076c05c347db3ce0c5a636e86d0745b110002cbff9a2907919c9f1643235b", size = 1362234, upload-time = "2026-12-21T21:17:40.1Z" },
 ]
 
 [[package]]
