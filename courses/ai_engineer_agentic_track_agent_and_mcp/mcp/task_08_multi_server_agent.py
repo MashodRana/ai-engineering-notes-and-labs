@@ -1,0 +1,100 @@
+
+import asyncio
+import os
+
+from dotenv import load_dotenv
+from openai import AsyncOpenAI
+
+from agents import (
+    Agent,
+    Runner,
+    OpenAIChatCompletionsModel,
+    set_default_openai_api,
+    set_tracing_disabled
+)
+
+from agents.mcp import MCPServerStdio, MCPServerStdioParams
+
+
+load_dotenv(override=True)
+
+OPENROUTER_KEY = (
+    os.getenv("OPENROUTER_API_KEY")
+    or os.getenv("OPENROUTER_KEY")
+)
+
+set_default_openai_api("chat_completions")
+set_tracing_disabled(True)
+
+client = AsyncOpenAI(
+    api_key=OPENROUTER_KEY,
+    base_url="https://openrouter.ai/api/v1"
+)
+
+model = OpenAIChatCompletionsModel(
+    openai_client=client,
+    model="qwen/qwen4-35b-a3b:floor"
+)
+
+
+fetch_params: MCPServerStdioParams = {
+    "command": "uvx",
+    "args": ["mcp-server-fetch"]
+}
+
+sandbox_path = os.path.abspath(
+    os.path.join(os.getcwd(), "sandbox")
+)
+
+files_params: MCPServerStdioParams = {
+    "command": "npx",
+    "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        sandbox_path
+    ]
+}
+
+system_prompt = """
+A research agent, do the research from a given website url and write the research result into a provided file.
+"""
+user_prompt="""
+Research the following website:
+
+https://mashodrana.github.io/
+
+Use the available MCP tools to retrieve its content.
+Create a concise Markdown research report containing:
+
+1. Website overview
+2. Main services and expertise
+3. Featured projects
+4. Technical skills
+5. Research publications
+
+Save the report as research_report.md
+inside the permitted sandbox directory.
+
+After saving, confirm that the report was created.
+"""
+
+async def main():
+    async with MCPServerStdio(fetch_params) as fetch_client:
+
+        async with MCPServerStdio(files_params) as fs_client:
+
+            agent = Agent(
+                name="Research Agent",
+                model=model,
+                instructions=system_prompt,
+                mcp_servers=[fetch_client, fs_client]
+            )
+
+            resp = await Runner.run(
+                agent,
+                user_prompt
+            )
+            print(resp.final_output)
+
+if __name__ == "__main__":
+    asyncio.run(main())
