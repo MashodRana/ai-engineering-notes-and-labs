@@ -1,0 +1,15 @@
+{"type":"entity","name":"Mashod Rana","entityType":"person","observations":["User's name is Mashod Rana.","Works as a backend software engineer.","Works with Python, FastAPI, and Flask.","Practicing MCP (Model Context Protocol) and AI agent engineering."]}
+{"type":"entity","name":"Backend Software Engineer","entityType":"role","observations":["Mashod Rana's professional role.","A backend engineering role focused on server-side application development."]}
+{"type":"entity","name":"Python","entityType":"technology","observations":["Programming language Mashod Rana uses as a backend engineer."]}
+{"type":"entity","name":"FastAPI","entityType":"technology","observations":["Python web framework Mashod Rana uses for backend development."]}
+{"type":"entity","name":"Flask","entityType":"technology","observations":["Python web framework Mashod Rana uses for backend development."]}
+{"type":"entity","name":"MCP (Model Context Protocol)","entityType":"technology","observations":["Protocol Mashod Rana is currently practicing.","Used to connect AI agents and models to external tools, data, and services."]}
+{"type":"entity","name":"AI Agent Engineering","entityType":"skill","observations":["Area Mashod Rana is currently practicing."]}
+{"type":"relation","from":"Mashod Rana","to":"Backend Software Engineer","relationType":"works_as"}
+{"type":"relation","from":"Mashod Rana","to":"Python","relationType":"uses"}
+{"type":"relation","from":"Mashod Rana","to":"FastAPI","relationType":"uses"}
+{"type":"relation","from":"Mashod Rana","to":"Flask","relationType":"uses"}
+{"type":"relation","from":"Mashod Rana","to":"MCP (Model Context Protocol)","relationType":"practicing"}
+{"type":"relation","from":"Mashod Rana","to":"AI Agent Engineering","relationType":"practicing"}
+{"type":"relation","from":"FastAPI","to":"Python","relationType":"built_on"}
+{"type":"relation","from":"Flask","to":"Python","relationType":"built_on"}
