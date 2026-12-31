@@ -20,4 +20,5 @@ dependencies = [
     "openai-agents>=0.29.0",
     "python-pptx>=1.0.2",
     "wikipedia>=1.4.0",
+    "yfinance>=1.9.0",
 ]

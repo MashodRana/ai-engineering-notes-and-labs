@@ -20,7 +20,7 @@ STOCKS: dict = {
 }
 
 def get_stock_price(symbol: str):
-    """Return DSE stock details, or a structured not-found response."""
+    """Retrieve a simulated DSE stock price in BDT by ticker symbol. This is static simulator data, not a live market quote."""
     normalized = symbol.strip().upper()
     if normalized in STOCKS:
         return STOCKS[normalized]
