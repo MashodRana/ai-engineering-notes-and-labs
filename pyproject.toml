@@ -15,6 +15,7 @@ dependencies = [
     "langchain-openai>=1.7.4",
     "langchain-openrouter>=0.3.0",
     "langgraph>=1.2.21",
+    "massive>=2.15.0",
     "mcp[cli]>=1.30.0",
     "notebook>=7.6.5",
     "openai-agents>=0.29.0",
